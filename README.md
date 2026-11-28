@@ -1,8 +1,14 @@
 # PhysDNet: Physics-Driven Gradient Amplification for Real-Time Image Dehazing
 
-Reference implementation accompanying the NeurIPS 2026 paper
-*"PhysDNet: Physics-Driven Gradient Amplification for Real-Time Image Dehazing"*.
+Reference implementation of the paper
+*"PhysDNet: Physics-Driven Gradient Amplification for Real-Time Image Dehazing"*,
+published at **NeurIPS 2026** (main track).
 
+[Rayen Dhahri](https://rayendhahri.com/), Lei Sun, Victor Javier Kartsch Morinigo,
+Alice Pagnoux, Luca Benini, Danda Pani Paudel, Luc Van Gool
+
+**Paper:** [arXiv:2611.10376](https://arxiv.org/abs/2611.10376) ·
+**NeurIPS 2026:** [conference page](https://neurips.cc/virtual/2026/loc/sydney/poster/152574) ·
 **Project page:** https://rayendhahri.com/PhysDnet/
 
 
@@ -214,6 +220,24 @@ export_onnx.py / jetson_deploy.py / prepare_npu_data.py   Edge pipeline
 measure_flops.py               FLOPs / params accounting
 project_lidar_to_depth.py      LiDAR -> camera-frame sparse depth
 parse_stf_labels.py            STF detection labels for downstream task
+```
+
+## Citation
+
+If you use this code or the checkpoints, please cite the NeurIPS 2026 paper:
+
+```bibtex
+@inproceedings{dhahri2026physdnet,
+  title         = {PhysDNet: Physics-Driven Gradient Amplification for
+                   Real-Time Image Dehazing},
+  author        = {Dhahri, Rayen and Sun, Lei and Kartsch Morinigo, Victor Javier
+                   and Pagnoux, Alice and Benini, Luca and Paudel, Danda Pani
+                   and Van Gool, Luc},
+  booktitle     = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year          = {2026},
+  eprint        = {2611.10376},
+  archivePrefix = {arXiv}
+}
 ```
 
 ## License
