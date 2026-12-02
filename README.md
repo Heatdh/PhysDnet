@@ -4,7 +4,7 @@ Reference implementation of the paper
 *"PhysDNet: Physics-Driven Gradient Amplification for Real-Time Image Dehazing"*,
 published at **NeurIPS 2026** (main track).
 
-[Rayen Dhahri](https://rayendhahri.com/), Lei Sun, Victor Javier Kartsch Morinigo,
+[Rayen Dhahri](https://rayendhahri.com/), [Lei Sun](https://ahupujr.github.io/), Victor Javier Kartsch Morinigo,
 Alice Pagnoux, Luca Benini, Danda Pani Paudel, Luc Van Gool
 
 **Paper:** [arXiv:2611.10376](https://arxiv.org/abs/2611.10376) ·
