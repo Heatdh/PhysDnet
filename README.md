@@ -9,7 +9,8 @@ Alice Pagnoux, Luca Benini, Danda Pani Paudel, Luc Van Gool
 
 **Paper:** [arXiv:2611.10376](https://arxiv.org/abs/2611.10376) ·
 **NeurIPS 2026:** [conference page](https://neurips.cc/virtual/2026/loc/sydney/poster/152574) ·
-**Project page:** https://rayendhahri.com/PhysDnet/
+**Project page:** https://rayendhahri.com/PhysDnet/ ·
+**Pretrained weights:** [Hugging Face](https://huggingface.co/Heatdh/PhysDNet)
 
 
 PhysDNet is a lightweight multimodal dehazing network that fuses gated NIR
@@ -185,18 +186,33 @@ python measure_flops.py --resolution 256 256
 
 ## Checkpoints
 
-Pretrained checkpoints are not yet hosted publicly. To obtain them, contact the
-corresponding author at rayendhahri@gmail.com. Place the files under
-`checkpoints/` with the names below; the evaluation and export commands above
-expect these paths.
+Pretrained checkpoints are hosted on Hugging Face:
+**[huggingface.co/Heatdh/PhysDNet](https://huggingface.co/Heatdh/PhysDNet)**.
+The model card there explains the inputs each checkpoint expects and how to
+fine-tune it for your own sensors. Treat the weights as initial weights, not
+production models.
 
-| File | Variant | base_ch | Notes |
-|------|---------|---------|-------|
-| `checkpoints/physdnet_s.pth` | robust | 32 | seed 0 (paper Table 1) |
-| `checkpoints/physdnet_m.pth` | robust | 64 | seed 0 (paper Table 1) |
-| `checkpoints/physdnet_l.pth` | robust | 96 | seed 0 (paper Table 1) |
+| File on Hugging Face | Sensors | Trained on |
+|------|---------|---------|
+| `physdnet_{s,m,l}_mono_lidar.pth` | Monochrome camera + LiDAR | STF (paper Table 1, seed 0) |
+| `physdnet_m_rgb.pth` | RGB camera only | RESIDE-6K |
+| `physdnet_m_rgbd.pth` | RGB camera + depth sensor | SUN-RGBD (Kinect v2) |
 
-All three were trained for 500 epochs on STF clear+overcast with
+The evaluation and export commands above expect the STF checkpoints at
+`checkpoints/physdnet_{s,m,l}.pth`. To download them there:
+
+```bash
+python -c "
+import os, shutil
+from huggingface_hub import hf_hub_download
+os.makedirs('checkpoints', exist_ok=True)
+for v in 'sml':
+    p = hf_hub_download('Heatdh/PhysDNet', f'physdnet_{v}_mono_lidar.pth')
+    shutil.copy(p, f'checkpoints/physdnet_{v}.pth')
+"
+```
+
+The STF checkpoints were trained for 500 epochs on STF clear+overcast with
 `beta in [0.005, 0.04]`, AdamW (lr 2e-4, wd 1e-4), cosine schedule with
 10-epoch warm-up, contrastive loss activated at epoch 185.
 

@@ -10,6 +10,9 @@ einops
 opencv-python
 scipy
 
+# Pretrained weights download
+huggingface_hub
+
 # Logging (optional)
 wandb
 
